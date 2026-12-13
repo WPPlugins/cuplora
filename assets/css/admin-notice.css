@@ -1,0 +1,58 @@
+/* Cuplora – "WooCommerce required" banner. */
+
+.notice.cuplora-dep-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+	padding: 18px 20px;
+	border: 1px solid #e6dcd3;
+	border-left: 4px solid #6f4e37;
+	border-radius: 8px;
+	background: linear-gradient(135deg, #fffaf5 0%, #ffffff 60%);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.cuplora-dep-notice .cuplora-dep-icon {
+	flex: 0 0 auto;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: #6f4e37;
+	color: #fff;
+	font-size: 24px;
+	line-height: 44px;
+	text-align: center;
+}
+
+.cuplora-dep-notice .cuplora-dep-content p {
+	margin: 0 0 8px;
+	max-width: 720px;
+}
+
+.cuplora-dep-notice .cuplora-dep-title {
+	font-size: 15px;
+	font-weight: 600;
+	color: #3b2a1e;
+}
+
+.cuplora-dep-notice .cuplora-dep-actions {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 12px 0 0 !important;
+}
+
+.cuplora-dep-notice .button-primary {
+	border-color: #6f4e37;
+	background: #6f4e37;
+}
+
+.cuplora-dep-notice .button-primary:hover,
+.cuplora-dep-notice .button-primary:focus {
+	border-color: #5a3e2b;
+	background: #5a3e2b;
+}
+
+.cuplora-dep-notice .cuplora-dep-dismiss {
+	color: #646970;
+}

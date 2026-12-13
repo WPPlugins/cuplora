@@ -1,0 +1,505 @@
+/* Cuplora Advisor – front end.
+ *
+ * Every look-and-feel value is a CSS variable, so themes, Elementor and the
+ * shortcode attributes can change it without touching this file.
+ */
+
+.cuplora-advisor {
+	--cuplora-accent: #6f4e37;
+	--cuplora-accent-contrast: #fff;
+	--cuplora-accent-soft: color-mix(in srgb, var(--cuplora-accent) 10%, transparent);
+	--cuplora-bg: #fff;
+	--cuplora-text: inherit;
+	--cuplora-muted: color-mix(in srgb, currentColor 62%, transparent);
+	--cuplora-border: color-mix(in srgb, currentColor 12%, transparent);
+	--cuplora-radius: 18px;
+	--cuplora-option-radius: 14px;
+	--cuplora-max-width: 760px;
+	--cuplora-columns: 3;
+	--cuplora-gap: 14px;
+
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--cuplora-max-width);
+	margin: 2em auto;
+	color: var(--cuplora-text);
+	line-height: 1.5;
+}
+
+.cuplora-advisor *,
+.cuplora-advisor *::before,
+.cuplora-advisor *::after {
+	box-sizing: border-box;
+}
+
+/* Styles */
+.cuplora-advisor.sw-style-card {
+	padding: clamp(20px, 4vw, 36px);
+	border: 1px solid var(--cuplora-border);
+	border-radius: var(--cuplora-radius);
+	background: var(--cuplora-bg);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px -12px rgba(0, 0, 0, 0.12);
+}
+
+.cuplora-advisor.sw-style-minimal {
+	padding: 0;
+	background: transparent;
+}
+
+.cuplora-advisor.sw-style-dark {
+	--cuplora-bg: #1d1814;
+	--cuplora-text: #f6efe8;
+	--cuplora-accent: #e0a96d;
+	--cuplora-accent-contrast: #1d1814;
+	padding: clamp(20px, 4vw, 36px);
+	border-radius: var(--cuplora-radius);
+	background: var(--cuplora-bg);
+	box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.45);
+}
+
+.cuplora-advisor.sw-align-center .cuplora-head,
+.cuplora-advisor.sw-align-center .cuplora-step-head,
+.cuplora-advisor.sw-align-center .cuplora-question,
+.cuplora-advisor.sw-align-center .cuplora-results-head,
+.cuplora-advisor.sw-align-center .cuplora-footer {
+	text-align: center;
+	justify-content: center;
+}
+
+.cuplora-advisor.sw-align-center .cuplora-options {
+	justify-content: center;
+}
+
+/* Header */
+.cuplora-head {
+	margin-bottom: 24px;
+}
+
+.cuplora-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 12px;
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: var(--cuplora-accent-soft);
+	color: var(--cuplora-accent);
+	font-size: 0.78em;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.cuplora-badge svg {
+	width: 14px;
+	height: 14px;
+}
+
+.cuplora-advisor .cuplora-title {
+	margin: 0 0 6px;
+	color: inherit;
+	font-size: clamp(1.4em, 3vw, 1.9em);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+.cuplora-advisor .cuplora-intro {
+	margin: 0;
+	color: var(--cuplora-muted);
+	font-size: 1em;
+}
+
+/* Step header: progress */
+.cuplora-step-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 10px;
+	color: var(--cuplora-muted);
+	font-size: 0.85em;
+}
+
+.cuplora-progress {
+	height: 6px;
+	margin-bottom: 22px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--cuplora-accent-soft);
+}
+
+.cuplora-progress span {
+	display: block;
+	height: 100%;
+	border-radius: 999px;
+	background: var(--cuplora-accent);
+	transition: width 0.35s ease;
+}
+
+.cuplora-advisor .cuplora-question {
+	margin: 0 0 16px;
+	color: inherit;
+	font-size: 1.2em;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+/* Options */
+.cuplora-options {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 10px;
+}
+
+.cuplora-advisor .cuplora-option {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	min-height: 54px;
+	margin: 0;
+	padding: 12px 14px;
+	border: 1.5px solid var(--cuplora-border);
+	border-radius: var(--cuplora-option-radius);
+	background: var(--cuplora-bg);
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.25;
+	text-align: left;
+	text-transform: none;
+	letter-spacing: normal;
+	box-shadow: none;
+	cursor: pointer;
+	transition: border-color 0.15s, background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.cuplora-advisor .cuplora-option:hover {
+	border-color: var(--cuplora-accent);
+	background: var(--cuplora-accent-soft);
+	color: inherit;
+	transform: translateY(-1px);
+	box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.35);
+}
+
+.cuplora-advisor .cuplora-option:focus-visible {
+	outline: 2px solid var(--cuplora-accent);
+	outline-offset: 2px;
+}
+
+.cuplora-advisor .cuplora-option[aria-pressed="true"] {
+	border-color: var(--cuplora-accent);
+	background: var(--cuplora-accent);
+	color: var(--cuplora-accent-contrast);
+}
+
+.cuplora-option-icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 10px;
+	background: var(--cuplora-accent-soft);
+	font-size: 18px;
+	line-height: 1;
+}
+
+.sw-icons-line .cuplora-option-icon {
+	color: var(--cuplora-accent);
+}
+
+.cuplora-option-icon svg {
+	display: block;
+	width: 18px;
+	height: 18px;
+}
+
+.sw-icons-line .cuplora-option[aria-pressed="true"] .cuplora-option-icon {
+	color: var(--cuplora-accent-contrast);
+}
+
+.cuplora-option[aria-pressed="true"] .cuplora-option-icon {
+	background: rgba(255, 255, 255, 0.2);
+}
+
+.cuplora-advisor.sw-no-icons .cuplora-option-icon {
+	display: none;
+}
+
+/* Footer */
+.cuplora-footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 20px;
+	min-height: 24px;
+}
+
+.cuplora-advisor .cuplora-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 0;
+	border: 0;
+	background: none;
+	color: var(--cuplora-muted);
+	font: inherit;
+	font-size: 0.92em;
+	font-weight: 600;
+	text-decoration: none;
+	box-shadow: none;
+	cursor: pointer;
+}
+
+.cuplora-advisor .cuplora-link:hover,
+.cuplora-advisor .cuplora-link:focus {
+	background: none;
+	color: var(--cuplora-accent);
+}
+
+/* Loading */
+.cuplora-loading {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 6px 0 18px;
+	color: var(--cuplora-muted);
+	font-weight: 600;
+}
+
+.cuplora-spinner {
+	width: 18px;
+	height: 18px;
+	border: 2.5px solid var(--cuplora-accent-soft);
+	border-top-color: var(--cuplora-accent);
+	border-radius: 50%;
+	animation: cuplora-spin 0.8s linear infinite;
+}
+
+.cuplora-skeletons {
+	display: grid;
+	grid-template-columns: repeat(var(--cuplora-columns), minmax(0, 1fr));
+	gap: var(--cuplora-gap);
+}
+
+.cuplora-skeleton {
+	height: 260px;
+	border-radius: var(--cuplora-option-radius);
+	background: linear-gradient(90deg, var(--cuplora-accent-soft) 0%, color-mix(in srgb, var(--cuplora-accent) 4%, transparent) 50%, var(--cuplora-accent-soft) 100%);
+	background-size: 200% 100%;
+	animation: cuplora-shimmer 1.2s ease-in-out infinite;
+}
+
+/* Results */
+.cuplora-results-head {
+	margin-bottom: 18px;
+}
+
+.cuplora-advisor .cuplora-results-head .cuplora-question {
+	margin-bottom: 2px;
+}
+
+.cuplora-results-head p {
+	margin: 4px 0 0;
+	color: var(--cuplora-muted);
+}
+
+.cuplora-advisor .cuplora-results {
+	display: grid;
+	grid-template-columns: repeat(var(--cuplora-columns), minmax(0, 1fr));
+	gap: var(--cuplora-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cuplora-advisor .cuplora-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	overflow: hidden;
+	border: 1px solid var(--cuplora-border);
+	border-radius: var(--cuplora-option-radius);
+	background: var(--cuplora-bg);
+	transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.cuplora-advisor .cuplora-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.35);
+}
+
+.cuplora-advisor .cuplora-card.is-best {
+	border-color: var(--cuplora-accent);
+	box-shadow: 0 0 0 1px var(--cuplora-accent);
+}
+
+.cuplora-card-badge {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	z-index: 1;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--cuplora-accent);
+	color: var(--cuplora-accent-contrast);
+	font-size: 0.75em;
+	font-weight: 700;
+}
+
+.cuplora-card-media {
+	display: block;
+	aspect-ratio: 1 / 1;
+	background: var(--cuplora-accent-soft);
+}
+
+.cuplora-advisor .cuplora-card-media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	object-fit: cover;
+	border-radius: 0;
+}
+
+.cuplora-card-body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 8px;
+	padding: 14px;
+}
+
+.cuplora-advisor .cuplora-card-name {
+	color: inherit;
+	font-weight: 700;
+	line-height: 1.3;
+	text-decoration: none;
+}
+
+.cuplora-advisor .cuplora-card-name:hover {
+	color: var(--cuplora-accent);
+}
+
+.cuplora-card-price {
+	font-weight: 600;
+}
+
+.cuplora-card-price del {
+	margin-right: 4px;
+	color: var(--cuplora-muted);
+	font-weight: 400;
+}
+
+.cuplora-card-price ins {
+	text-decoration: none;
+}
+
+.cuplora-advisor .cuplora-card-reason {
+	margin: 0;
+	padding: 8px 10px;
+	border-left: 3px solid var(--cuplora-accent);
+	border-radius: 0 8px 8px 0;
+	background: var(--cuplora-accent-soft);
+	font-size: 0.9em;
+}
+
+.cuplora-card-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-top: auto;
+	padding-top: 6px;
+}
+
+.cuplora-advisor .cuplora-button {
+	display: block;
+	padding: 10px 14px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--cuplora-accent);
+	color: var(--cuplora-accent-contrast);
+	font-weight: 700;
+	text-align: center;
+	text-decoration: none;
+	transition: filter 0.15s;
+}
+
+.cuplora-advisor .cuplora-button:hover,
+.cuplora-advisor .cuplora-button:focus {
+	color: var(--cuplora-accent-contrast);
+	filter: brightness(0.92);
+}
+
+.cuplora-card-actions .cuplora-link {
+	justify-content: center;
+}
+
+.cuplora-message {
+	margin: 0 0 6px;
+	padding: 14px 16px;
+	border-radius: var(--cuplora-option-radius);
+	background: var(--cuplora-accent-soft);
+}
+
+/* Motion */
+.cuplora-enter {
+	animation: cuplora-in 0.28s ease both;
+}
+
+@keyframes cuplora-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes cuplora-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes cuplora-shimmer {
+	from {
+		background-position: 200% 0;
+	}
+
+	to {
+		background-position: -200% 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cuplora-enter,
+	.cuplora-spinner,
+	.cuplora-skeleton {
+		animation: none;
+	}
+
+	.cuplora-advisor .cuplora-option,
+	.cuplora-advisor .cuplora-card {
+		transition: none;
+	}
+}
+
+@media (max-width: 640px) {
+	.cuplora-advisor .cuplora-results,
+	.cuplora-skeletons {
+		grid-template-columns: 1fr;
+	}
+
+	.cuplora-options {
+		grid-template-columns: 1fr 1fr;
+	}
+}
